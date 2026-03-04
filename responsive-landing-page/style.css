@@ -1,0 +1,144 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  scroll-behavior: smooth;
+}
+
+/* ===== NAVBAR ===== */
+#navbar {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.4s;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+/* Scroll panna color change */
+#navbar.scrolled {
+  background: #111;
+}
+
+/* Logo */
+.logo {
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* Menu */
+#navbar ul {
+  list-style: none;
+  display: flex;
+}
+
+#navbar ul li {
+  margin-left: 25px;
+}
+
+#navbar ul li a {
+  text-decoration: none;
+  color: white;
+  font-size: 18px;
+  position: relative;
+  transition: 0.3s;
+}
+
+/* Hover effect */
+#navbar ul li a:hover {
+  color: #00f7ff;
+}
+
+/* Underline animation */
+#navbar ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background: #00f7ff;
+  transition: 0.3s;
+}
+
+#navbar ul li a:hover::after {
+  width: 100%;
+}
+
+/* Active link */
+#navbar ul li a.active {
+  color: #00f7ff;
+  font-weight: bold;
+}
+
+/* ===== SECTIONS ===== */
+.section {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 20px;
+}
+
+/* Hero section */
+.hero {
+  background: linear-gradient(to right, #4facfe, #00f2fe);
+  color: white;
+}
+
+/* Different sections */
+#about {
+  background: #05a85cd2;
+}
+
+#services {
+  background: #801da7;
+}
+
+#contact {
+  background: #b4b651;
+}
+
+/* ===== SCROLL ANIMATION ===== */
+.fade {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: 0.6s ease;
+}
+
+.fade.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  #navbar {
+    padding: 10px 20px;
+  }
+
+  #navbar ul li {
+    margin-left: 15px;
+  }
+
+  #navbar ul li a {
+    font-size: 16px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+}
